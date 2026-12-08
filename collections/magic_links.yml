@@ -18,3 +18,8 @@ fields:
     type: timestamp
     required: true
     restriction_mode: A
+  meeting_id:
+    type: string
+    restriction_mode: A
+    constant: true
+    required: true

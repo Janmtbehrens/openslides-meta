@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '46214e40c88246b5c18cca820650b5e4'
+-- MODELS_YML_CHECKSUM = '5f59a6e5b805ed3ae33dfd2b44797ad4'
 
 
 -- ENUM definitions
@@ -1156,7 +1156,9 @@ CREATE TABLE magic_links_t (
     idp_id varchar(256)
         CONSTRAINT required_magic_links_idp_id NOT NULL,
     timestamp timestamptz
-        CONSTRAINT required_magic_links_timestamp NOT NULL
+        CONSTRAINT required_magic_links_timestamp NOT NULL,
+    meeting_id varchar(256)
+        CONSTRAINT required_magic_links_meeting_id NOT NULL
 );
 
 
@@ -1461,9 +1463,7 @@ this is your personal OpenSlides login:
 {url}
 Username: {username}
 Sign in to OpenSlides: {magicLink}
-
-Alternatively scan this QR Code on your phone:
-{qrCode}
+Alternatively scan this QR Code on your phone: {qrCode}
 
 
 This email was generated automatically.',
@@ -1944,9 +1944,7 @@ this is your personal OpenSlides login:
 {url}
 Username: {username}
 Sign in to OpenSlides: {magicLink}
-
-Alternatively scan this QR Code on your phone:
-{qrCode}
+Alternatively scan this QR Code on your phone: {qrCode}
 
 
 This email was generated automatically.',
@@ -4152,6 +4150,10 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('magic_links', 'token_hash');
 -- definition trigger prevent_updates for magic_links.idp_id
 CREATE TRIGGER tr_constant_magic_links_idp_id BEFORE UPDATE OF idp_id ON magic_links_t
 FOR EACH ROW EXECUTE FUNCTION prevent_updates('magic_links', 'idp_id');
+
+-- definition trigger prevent_updates for magic_links.meeting_id
+CREATE TRIGGER tr_constant_magic_links_meeting_id BEFORE UPDATE OF meeting_id ON magic_links_t
+FOR EACH ROW EXECUTE FUNCTION prevent_updates('magic_links', 'meeting_id');
 
 
 -- definition trigger prevent_updates for mediafile.owner_id
